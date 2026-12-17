@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda Pegawai - SIPANDA BRIDA KALSEL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#B2CBFA] min-h-screen flex flex-col md:flex-row text-slate-900 pb-24 md:pb-0">
+
+  <!-- =========================================================
+       === SIDEBAR DESKTOP (Nanti jadi layouts/user.blade.php) ===
+       ========================================================= -->
+  <aside class="hidden md:flex md:w-64 lg:w-72 bg-[#2F4D7E] text-white flex-col justify-between shrink-0 shadow-xl z-30 sticky top-0 h-screen">
+    <div>
+      <!-- Logo & Brand -->
+      <div class="p-6 flex items-center gap-3.5 border-b border-white/15">
+        <div class="w-12 h-12 rounded-full bg-white/95 text-[#2F4D7E] font-bold flex items-center justify-center shadow-sm shrink-0 overflow-hidden p-1.5">
+          <img src="../assets/img/logo-brida.png" alt="Logo BRIDA" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerText='LOGO';">
+        </div>
+        <div>
+          <h1 class="font-bold text-xl leading-tight tracking-wide">SIPANDA</h1>
+          <p class="text-xs text-blue-200 font-medium">BRIDA KALSEL</p>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Desktop User -->
+      <nav class="p-4 space-y-2 mt-2">
+        <a href="dashboard-user.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-white text-[#2F4D7E] font-semibold text-sm shadow-sm transition">
+          <svg class="w-5 h-5 text-[#2F4D7E]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Beranda</span>
+        </a>
+
+        <a href="informasi-kgb.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/>
+          </svg>
+          <span>KGB</span>
+        </a>
+
+        <a href="pensiun-user.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+          </svg>
+          <span>Pensiun</span>
+        </a>
+
+        <a href="pangkat-user.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/>
+          </svg>
+          <span>Pangkat</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Tombol Keluar & Footer Sidebar Desktop -->
+    <div class="p-4 border-t border-white/15 space-y-3">
+      <button type="button" id="btnLogoutDesktop" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-100 font-semibold text-sm transition cursor-pointer">
+        <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4h9v16H4V4z" fill="#38BDF8"/>
+          <path d="M13 12h7m0 0l-3-3m3 3l-3 3" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Keluar / Logout</span>
+      </button>
+      <p class="px-2 text-[11px] text-blue-200/80">&copy; 2026 BRIDA Prov. Kalsel</p>
+    </div>
+  </aside>
+
+  <!-- AREA UTAMA KANAN -->
+  <div class="flex-1 flex flex-col min-w-0 relative overflow-hidden">
+
+    <!-- DEKORASI LENGKUNG BAWAH MOBILE -->
+    <div class="md:hidden fixed bottom-16 left-[-15%] right-[-15%] h-44 bg-[#58749E] rounded-t-[100%] pointer-events-none z-0"></div>
+
+    <!-- TOP HEADER BAR -->
+    <header class="relative z-30 flex items-center justify-between px-5 pt-5 pb-3 md:px-8 md:py-5 md:bg-white/60 md:backdrop-blur-md md:border-b md:border-white/50">
+      <!-- Logo Mobile -->
+      <div class="flex items-center gap-3 md:hidden">
+        <div class="w-10 h-10 rounded-full bg-white text-[#2F4D7E] font-bold flex items-center justify-center shadow-sm text-xs shrink-0 overflow-hidden p-1">
+          <img src="../assets/img/logo-brida.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerText='LOGO';">
+        </div>
+        <div class="text-white">
+          <h1 class="font-bold text-base leading-tight tracking-wide underline decoration-white/60 underline-offset-2">BRIDA</h1>
+          <p class="text-[11px] text-blue-100 leading-tight">HR Reminder</p>
+        </div>
+      </div>
+
+      <!-- Judul Header Desktop -->
+      <div class="hidden md:block">
+        <h2 class="text-lg font-bold text-slate-800">Beranda Pegawai</h2>
+        <p class="text-xs text-slate-600">Ringkasan informasi KGB, Pensiun, dan Kenaikan Pangkat Anda</p>
+      </div>
+
+      <!-- Kanan Header: Lonceng Notifikasi & Badge User -->
+      <div class="flex items-center gap-2.5">
+        <!-- Tombol Lonceng Pengingat -->
+        <div class="relative">
+          <button type="button" id="btnNotif" title="Pengingat & Notifikasi" class="relative w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/90 hover:bg-white text-[#2F4D7E] flex items-center justify-center shadow-sm transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <!-- Badge Angka Merah -->
+            <span id="notifBadge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
+              2
+            </span>
+          </button>
+
+          <!-- Dropdown Panel Notifikasi -->
+          <div id="notifDropdown" class="hidden absolute right-0 mt-2.5 w-80 max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50">
+            <div class="flex items-center justify-between px-4 py-3 bg-[#2F4D7E] text-white">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                </svg>
+                <span class="text-xs font-bold tracking-wide">Notifikasi Pengingat</span>
+              </div>
+              <button type="button" id="btnTandaiBaca" class="text-[11px] text-blue-100 hover:text-white underline cursor-pointer">
+                Tandai dibaca
+              </button>
+            </div>
+
+            <!-- Daftar Notifikasi -->
+            <div id="notifList" class="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+              <a href="informasi-kgb.html" class="notif-item unread flex items-start gap-3 p-3.5 bg-blue-50/70 hover:bg-blue-50 transition">
+                <div class="w-8 h-8 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-slate-800">Pengingat KGB Mendekat</p>
+                  <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">Jadwal KGB Anda jatuh pada <span class="font-semibold text-slate-800">15 Januari 2027</span>. Segera siapkan berkas usulan.</p>
+                  <p class="text-[10px] text-blue-600 font-semibold mt-1">Baru • 29 hari lagi</p>
+                </div>
+              </a>
+
+              <a href="pangkat-user.html" class="notif-item unread flex items-start gap-3 p-3.5 bg-blue-50/70 hover:bg-blue-50 transition">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-slate-800">Jadwal Kenaikan Pangkat</p>
+                  <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">Kenaikan pangkat ke <span class="font-semibold text-slate-800">III/b</span> dijadwalkan pada 1 Juni 2027.</p>
+                  <p class="text-[10px] text-emerald-600 font-semibold mt-1">Baru • 5 bulan lagi</p>
+                </div>
+              </a>
+
+              <a href="pensiun-user.html" class="notif-item flex items-start gap-3 p-3.5 bg-white hover:bg-slate-50 transition">
+                <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-700">Info Estimasi Pensiun</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Estimasi TMT pensiun tercatat pada 1 Januari 2045.</p>
+                  <p class="text-[10px] text-slate-400 mt-1">Sistem SIPANDA</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge User -->
+        <div class="flex items-center gap-2 bg-white/85 md:bg-white text-slate-800 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold shadow-sm">
+          <span class="w-5 h-5 md:w-6 md:h-6 rounded-full bg-[#3B9EFF] flex items-center justify-center text-white">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </span>
+          <span id="badgeNamaUser">Zidane</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         === AWAL KONTEN DASHBOARD USER ===
+         ========================================================= -->
+    <main class="relative z-10 flex-1 px-5 pt-4 pb-6 md:p-8 max-w-5xl w-full mx-auto">
+
+      <!-- BAR IZIN NOTIFIKASI PERANGKAT (Sesuai Desain Gambar) -->
+      <div id="barIzinNotif" class="mb-5 bg-white rounded-2xl px-4 py-3.5 md:px-5 md:py-4 shadow-sm border border-white/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 id="judulIzinNotif" class="text-sm font-bold text-slate-900 leading-tight">
+              Notifikasi Pengingat Perangkat
+            </h3>
+            <p id="deskIzinNotif" class="text-xs text-slate-500 mt-0.5 leading-snug">
+              Aktifkan izin notifikasi browser agar pengingat KGB &amp; Pensiun otomatis muncul di layar HP/PC Anda.
+            </p>
+          </div>
+        </div>
+        <button type="button" id="btnAktifkanNotif" class="w-full sm:w-auto bg-[#2F4D7E] hover:bg-[#243d66] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm transition cursor-pointer shrink-0 whitespace-nowrap">
+          Aktifkan Notifikasi
+        </button>
+      </div>
+
+      <!-- Sapaan Utama -->
+      <div class="mb-4">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 leading-tight">
+          Selamat Datang, <span id="sapaanNamaUser" class="text-[#2F4D7E]">Zidane!</span>
+        </h2>
+        <p class="text-xs md:text-sm text-slate-700 mt-1">
+          Berikut ringkasan kepegawaian Anda.
+        </p>
+      </div>
+
+      <!-- 3 KARTU RINGKASAN (1 kolom di HP, 3 kolom di Laptop) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-4 mb-5">
+
+        <!-- KARTU 1: KGB Berikutnya -->
+        <a href="informasi-kgb.html" class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-sm border border-white/60 flex items-center justify-between gap-3 hover:shadow-md hover:-translate-y-0.5 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-500 font-medium truncate">KGB Berikutnya</p>
+              <p class="text-sm font-bold text-slate-900">15 Januari 2027</p>
+            </div>
+          </div>
+          <span data-countdown="2027-01-15" class="bg-sky-100 text-sky-700 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 flex items-center gap-1 whitespace-nowrap">
+            Menghitung...
+          </span>
+        </a>
+
+        <!-- KARTU 2: Pensiun -->
+        <a href="pensiun-user.html" class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-sm border border-white/60 flex items-center justify-between gap-3 hover:shadow-md hover:-translate-y-0.5 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-500 font-medium truncate">Pensiun</p>
+              <p class="text-sm font-bold text-slate-900">1 Januari 2045</p>
+            </div>
+          </div>
+          <span data-countdown="2045-01-01" class="bg-sky-100 text-sky-700 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 flex items-center gap-1 whitespace-nowrap">
+            Menghitung...
+          </span>
+        </a>
+
+        <!-- KARTU 3: Kenaikan Pangkat -->
+        <a href="pangkat-user.html" class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-sm border border-white/60 flex items-center justify-between gap-3 hover:shadow-md hover:-translate-y-0.5 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-500 font-medium truncate">Kenaikan Pangkat</p>
+              <p class="text-sm font-bold text-slate-900">1 Juni 2027</p>
+            </div>
+          </div>
+          <span data-countdown="2027-06-01" class="bg-sky-100 text-sky-700 text-[10px] font-bold px-2.5 py-1 rounded-full shrink-0 flex items-center gap-1 whitespace-nowrap">
+            Menghitung...
+          </span>
+        </a>
+
+      </div>
+
+      <!-- KARTU INFORMASI SINGKAT (Tanpa avatar kanan) -->
+      <section class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-md border border-white/60">
+        <!-- Judul Kartu -->
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-6 h-6 rounded-full bg-[#2F4D7E] text-white flex items-center justify-center font-bold text-xs shrink-0">i</span>
+          <h3 class="text-sm md:text-base font-bold text-slate-900">Informasi Singkat</h3>
+        </div>
+
+        <!-- Tabel Informasi (Full Width) -->
+        <div class="w-full overflow-x-auto rounded-xl border border-slate-300">
+          <table class="w-full text-xs md:text-sm border-collapse">
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-700 bg-slate-50 w-40">Nama Pegawai</td>
+                <td id="tabelNamaUser" class="py-2.5 px-3 text-slate-900">: Zidane</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-700 bg-slate-50">NIP</td>
+                <td id="tabelNipUser" class="py-2.5 px-3 text-slate-900">: 12345678</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-700 bg-slate-50">Pangkat dan Jabatan</td>
+                <td class="py-2.5 px-3 text-slate-900">: Peneliti Muda (III/a)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-700 bg-slate-50">TMT</td>
+                <td class="py-2.5 px-3 text-slate-900">: 01 Januari 2025</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-700 bg-slate-50">No SK</td>
+                <td class="py-2.5 px-3 text-slate-900 break-all">: 800.1.11.13/1123/BRIDA/2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+    <!-- === AKHIR KONTEN DASHBOARD USER === -->
+
+  </div>
+
+  <!-- =========================================================
+       BOTTOM NAVIGATION BAR (Khusus Mobile)
+       ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-3 py-2 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <div class="flex items-center justify-between max-w-md mx-auto">
+      <!-- Tombol Logout Mobile -->
+      <button type="button" id="btnLogoutMobile" title="Keluar" class="p-1.5 text-sky-500 hover:bg-slate-100 rounded-lg transition cursor-pointer shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+          <path d="M5 3h9v18H5V3z" fill="#38BDF8"/>
+          <path d="M12 12h8m0 0l-3.5-3.5M20 12l-3.5 3.5" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <!-- 4 Menu Utama User -->
+      <div class="grid grid-cols-4 flex-1 items-center text-center">
+        <a href="dashboard-user.html" class="flex flex-col items-center gap-1 text-[#1D4ED8] font-bold">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="text-[10px]">Beranda</span>
+        </a>
+        <a href="informasi-kgb.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/></svg>
+          <span class="text-[10px]">KGB</span>
+        </a>
+        <a href="pensiun-user.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+          <span class="text-[10px]">Pensiun</span>
+        </a>
+        <a href="pangkat-user.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/></svg>
+          <span class="text-[10px]">Pangkat</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI LOGOUT
+       ========================================================= -->
+  <div id="logoutModal" class="hidden fixed inset-0 z-[999] flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-5">
+    <div class="w-full max-w-[330px] md:max-w-[380px] bg-[#CBE7EC] border-2 border-slate-900 rounded-2xl shadow-2xl px-6 py-7 text-center">
+      <div class="flex justify-center mb-4">
+        <svg class="w-12 h-12" viewBox="0 0 32 32" fill="none">
+          <path d="M7 4h11v24H7V4z" fill="#38BDF8"/>
+          <path d="M7 4l7 2.5v19L7 28V4z" fill="#0284C7"/>
+          <path d="M16 16h10m0 0l-4-4m4 4l-4 4" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4 class="text-sm md:text-base font-bold text-slate-900 mb-5">Yakin Ingin Keluar/Logout ?</h4>
+      <div class="flex items-center justify-center gap-4">
+        <button type="button" id="btnBatalLogout" class="min-w-[95px] py-1.5 px-5 rounded-full bg-[#C4C4C4] hover:bg-slate-400 text-slate-900 font-semibold text-xs md:text-sm transition cursor-pointer">Tidak</button>
+        <a href="../index.html" class="min-w-[95px] py-1.5 px-5 rounded-full bg-[#74C0FC] hover:bg-sky-400 text-slate-900 font-semibold text-xs md:text-sm transition inline-block">Ya</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. Izin Notifikasi Pengingat Perangkat (Sesuai bar di atas)
+      const btnAktifkanNotif = document.getElementById('btnAktifkanNotif');
+      const deskIzinNotif = document.getElementById('deskIzinNotif');
+
+      function cekStatusNotifikasi() {
+        if (!('Notification' in window)) {
+          deskIzinNotif.textContent = 'Browser ini tidak mendukung notifikasi perangkat.';
+          btnAktifkanNotif.disabled = true;
+          btnAktifkanNotif.textContent = 'Tidak Didukung';
+          btnAktifkanNotif.classList.add('opacity-60', 'cursor-not-allowed');
+          return;
+        }
+
+        if (Notification.permission === 'granted') {
+          deskIzinNotif.textContent = 'Izin notifikasi sudah aktif. Pengingat KGB & Pensiun akan muncul otomatis di layar HP/PC Anda.';
+          btnAktifkanNotif.textContent = 'Notifikasi Aktif';
+          btnAktifkanNotif.disabled = true;
+          btnAktifkanNotif.classList.remove('bg-[#2F4D7E]', 'hover:bg-[#243d66]', 'cursor-pointer');
+          btnAktifkanNotif.classList.add('bg-emerald-600', 'cursor-default');
+        } else if (Notification.permission === 'denied') {
+          deskIzinNotif.textContent = 'Notifikasi diblokir browser. Aktifkan kembali melalui ikon gembok di address bar.';
+          btnAktifkanNotif.textContent = 'Diblokir';
+          btnAktifkanNotif.disabled = true;
+          btnAktifkanNotif.classList.remove('bg-[#2F4D7E]', 'hover:bg-[#243d66]', 'cursor-pointer');
+          btnAktifkanNotif.classList.add('bg-red-500', 'cursor-default');
+        }
+      }
+
+      cekStatusNotifikasi();
+
+      if (btnAktifkanNotif) {
+        btnAktifkanNotif.addEventListener('click', function () {
+          if (!('Notification' in window)) return;
+          Notification.requestPermission().then(function (permission) {
+            cekStatusNotifikasi();
+            if (permission === 'granted') {
+              new Notification('SIPANDA BRIDA KALSEL', {
+                body: 'Pengingat aktif! Notifikasi KGB, Pensiun, dan Pangkat akan muncul di layar perangkat Anda.',
+                icon: '../assets/img/logo-brida.png'
+              });
+            }
+          });
+        });
+      }
+
+      // 2. Modal Logout
+      const logoutModal = document.getElementById('logoutModal');
+      const btnLogoutDesktop = document.getElementById('btnLogoutDesktop');
+      const btnLogoutMobile = document.getElementById('btnLogoutMobile');
+      const btnBatalLogout = document.getElementById('btnBatalLogout');
+
+      function bukaModalLogout() { logoutModal.classList.remove('hidden'); }
+      function tutupModalLogout() { logoutModal.classList.add('hidden'); }
+
+      if (btnLogoutDesktop) btnLogoutDesktop.addEventListener('click', bukaModalLogout);
+      if (btnLogoutMobile) btnLogoutMobile.addEventListener('click', bukaModalLogout);
+      if (btnBatalLogout) btnBatalLogout.addEventListener('click', tutupModalLogout);
+      if (logoutModal) {
+        logoutModal.addEventListener('click', function (e) {
+          if (e.target === logoutModal) tutupModalLogout();
+        });
+      }
+
+      // 3. Dropdown Notifikasi Pengingat
+      const btnNotif = document.getElementById('btnNotif');
+      const notifDropdown = document.getElementById('notifDropdown');
+      const notifBadge = document.getElementById('notifBadge');
+      const btnTandaiBaca = document.getElementById('btnTandaiBaca');
+
+      if (btnNotif && notifDropdown) {
+        btnNotif.addEventListener('click', function (e) {
+          e.stopPropagation();
+          notifDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!notifDropdown.contains(e.target) && !btnNotif.contains(e.target)) {
+            notifDropdown.classList.add('hidden');
+          }
+        });
+      }
+
+      if (btnTandaiBaca) {
+        btnTandaiBaca.addEventListener('click', function () {
+          document.querySelectorAll('.notif-item.unread').forEach(item => {
+            item.classList.remove('unread', 'bg-blue-50/70');
+            item.classList.add('bg-white');
+          });
+          if (notifBadge) notifBadge.classList.add('hidden');
+        });
+      }
+
+      // 4. Ambil Nama & NIP dari URL hasil submit login-user.html (jika ada)
+      const params = new URLSearchParams(window.location.search);
+      const namaLogin = params.get('nama_lengkap');
+      const nipLogin = params.get('nip');
+
+      if (namaLogin && namaLogin.trim() !== '') {
+        const namaBersih = namaLogin.trim();
+        document.getElementById('badgeNamaUser').textContent = namaBersih;
+        document.getElementById('sapaanNamaUser').textContent = namaBersih + '!';
+        document.getElementById('tabelNamaUser').textContent = ': ' + namaBersih;
+      }
+      if (nipLogin && nipLogin.trim() !== '') {
+        document.getElementById('tabelNipUser').textContent = ': ' + nipLogin.trim();
+      }
+
+      // 5. Hitung mundur detail otomatis (Tahun, Bulan, Hari)
+      function hitungSisaWaktu(targetDateStr) {
+        const sekarang = new Date();
+        sekarang.setHours(0, 0, 0, 0);
+
+        const target = new Date(targetDateStr + 'T00:00:00');
+        if (target <= sekarang) return 'Jatuh Tempo';
+
+        let tahun = target.getFullYear() - sekarang.getFullYear();
+        let bulan = target.getMonth() - sekarang.getMonth();
+        let hari = target.getDate() - sekarang.getDate();
+
+        if (hari < 0) {
+          bulan--;
+          const hariBulanLalu = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+          hari += hariBulanLalu;
+        }
+        if (bulan < 0) {
+          tahun--;
+          bulan += 12;
+        }
+
+        const bagian = [];
+        if (tahun > 0) bagian.push(`${tahun} thn`);
+        if (bulan > 0) bagian.push(`${bulan} bln`);
+        if (tahun === 0 && hari > 0) bagian.push(`${hari} hr`);
+
+        return bagian.join(' ') + ' lagi';
+      }
+
+      document.querySelectorAll('[data-countdown]').forEach(el => {
+        const teks = hitungSisaWaktu(el.getAttribute('data-countdown'));
+        el.innerHTML = `
+          <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>${teks}</span>
+        `;
+      });
+    });
+  </script>
+
+</body>
+</html>

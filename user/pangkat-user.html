@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Pangkat - SIPANDA BRIDA KALSEL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#B2CBFA] min-h-screen flex flex-col md:flex-row text-slate-900 pb-24 md:pb-0">
+
+  <!-- =========================================================
+       === SIDEBAR DESKTOP (Nanti jadi layouts/user.blade.php) ===
+       ========================================================= -->
+  <aside class="hidden md:flex md:w-64 lg:w-72 bg-[#2F4D7E] text-white flex-col justify-between shrink-0 shadow-xl z-30 sticky top-0 h-screen">
+    <div>
+      <!-- Logo & Brand -->
+      <div class="p-6 flex items-center gap-3.5 border-b border-white/15">
+        <div class="w-12 h-12 rounded-full bg-white/95 text-[#2F4D7E] font-bold flex items-center justify-center shadow-sm shrink-0 overflow-hidden p-1.5">
+          <img src="../assets/img/logo-brida.png" alt="Logo BRIDA" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerText='LOGO';">
+        </div>
+        <div>
+          <h1 class="font-bold text-xl leading-tight tracking-wide">SIPANDA</h1>
+          <p class="text-xs text-blue-200 font-medium">BRIDA KALSEL</p>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Desktop User -->
+      <nav class="p-4 space-y-2 mt-2">
+        <a href="dashboard-user.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Beranda</span>
+        </a>
+
+        <a href="informasi-kgb.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/>
+          </svg>
+          <span>KGB</span>
+        </a>
+
+        <a href="pensiun-user.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+          </svg>
+          <span>Pensiun</span>
+        </a>
+
+        <a href="pangkat-user.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-white text-[#2F4D7E] font-semibold text-sm shadow-sm transition">
+          <svg class="w-5 h-5 text-[#2F4D7E]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/>
+          </svg>
+          <span>Pangkat</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Tombol Keluar & Footer Sidebar Desktop -->
+    <div class="p-4 border-t border-white/15 space-y-3">
+      <button type="button" id="btnLogoutDesktop" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-100 font-semibold text-sm transition cursor-pointer">
+        <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4h9v16H4V4z" fill="#38BDF8"/>
+          <path d="M13 12h7m0 0l-3-3m3 3l-3 3" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Keluar / Logout</span>
+      </button>
+      <p class="px-2 text-[11px] text-blue-200/80">&copy; 2026 BRIDA Prov. Kalsel</p>
+    </div>
+  </aside>
+
+  <!-- AREA UTAMA KANAN -->
+  <div class="flex-1 flex flex-col min-w-0 relative overflow-hidden">
+
+    <!-- DEKORASI LENGKUNG BAWAH MOBILE -->
+    <div class="md:hidden fixed bottom-16 left-[-15%] right-[-15%] h-44 bg-[#58749E] rounded-t-[100%] pointer-events-none z-0"></div>
+
+    <!-- TOP HEADER BAR -->
+    <header class="relative z-20 flex items-center justify-between px-5 pt-5 pb-3 md:px-8 md:py-5 md:bg-white/60 md:backdrop-blur-md md:border-b md:border-white/50">
+      <!-- Logo Mobile -->
+      <div class="flex items-center gap-3 md:hidden">
+        <div class="w-10 h-10 rounded-full bg-white text-[#2F4D7E] font-bold flex items-center justify-center shadow-sm text-xs shrink-0 overflow-hidden p-1">
+          <img src="../assets/img/logo-brida.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerText='LOGO';">
+        </div>
+        <div class="text-white">
+          <h1 class="font-bold text-base leading-tight tracking-wide underline decoration-white/60 underline-offset-2">BRIDA</h1>
+          <p class="text-[11px] text-blue-100 leading-tight">HR Reminder</p>
+        </div>
+      </div>
+
+      <!-- Judul Header Desktop -->
+      <div class="hidden md:block">
+        <h2 class="text-lg font-bold text-slate-800">Informasi Pangkat</h2>
+        <p class="text-xs text-slate-600">Informasi kenaikan pangkat dan jabatan Anda</p>
+      </div>
+
+      <!-- Badge User -->
+      <div class="flex items-center gap-2 bg-white/80 md:bg-white text-slate-800 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold shadow-sm">
+        <span class="w-5 h-5 md:w-6 md:h-6 rounded-full bg-[#3B9EFF] flex items-center justify-center text-white">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </span>
+        <span id="badgeNamaUser">Zidane</span>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         === AWAL KONTEN HALAMAN INFORMASI PANGKAT USER ===
+         ========================================================= -->
+    <main class="relative z-10 flex-1 px-5 pt-2 pb-6 md:p-8 max-w-5xl w-full mx-auto">
+
+      <!-- Judul Halaman (Mobile) -->
+      <div class="mb-5 md:hidden">
+        <h2 class="text-2xl font-bold text-slate-900 leading-tight">Informasi Pangkat</h2>
+        <p class="text-xs text-slate-700 mt-0.5">Informasi kenaikan pangkat anda</p>
+      </div>
+
+      <!-- KARTU 1: PENGINGAT JABATAN DAN PANGKAT -->
+      <section class="relative bg-white/95 backdrop-blur-sm rounded-2xl p-5 md:p-6 shadow-md border border-white/60 mb-5">
+        <!-- Badge Pengingat Kanan Atas -->
+        <div class="absolute top-3.5 right-4 flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 text-[10px] md:text-xs font-bold px-2.5 py-1 rounded-full">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+          <span>Pengingat</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-5 pt-4 sm:pt-1">
+          <!-- Ikon Grafik/Dokumen Pangkat -->
+          <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0">
+            <svg class="w-12 h-12 md:w-14 md:h-14" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/>
+            </svg>
+          </div>
+
+          <!-- Info Jabatan, Pangkat & Countdown -->
+          <div class="text-center sm:text-left">
+            <p class="text-xs md:text-sm font-medium text-slate-500">Jabatan dan Pangkat</p>
+            <h3 class="text-xl md:text-2xl font-bold text-slate-900 mt-0.5">Peneliti Muda (III/a)</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Terakhir 5 Juni 2026</p>
+            <span data-countdown="2027-06-01" class="mt-2 inline-flex items-center gap-1.5 bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">
+              Menghitung...
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARTU 2: DETAIL INFORMASI PANGKAT -->
+      <section class="bg-white/95 backdrop-blur-sm rounded-2xl p-5 md:p-6 shadow-md border border-white/60">
+        <!-- Judul Kartu -->
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-6 h-6 rounded-full bg-[#2F4D7E] text-white flex items-center justify-center font-bold text-xs shrink-0">i</span>
+          <h3 class="text-base md:text-lg font-bold text-slate-900">Detail Informasi</h3>
+        </div>
+
+        <!-- Tabel Detail Informasi -->
+        <div class="w-full overflow-x-auto rounded-xl border border-slate-300">
+          <table class="w-full text-xs md:text-sm border-collapse">
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50 w-44">Nama Pegawai</td>
+                <td id="tabelNamaUser" class="py-3 px-4 text-slate-900">: Zidane</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">NIP</td>
+                <td id="tabelNipUser" class="py-3 px-4 text-slate-900">: 12345678</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">Pangkat saat ini</td>
+                <td class="py-3 px-4 text-slate-900">: III/a - Peneliti Muda</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">Pangkat Tujuan</td>
+                <td class="py-3 px-4 font-semibold text-[#2F4D7E]">: III/b - Peneliti Muda Tk.1</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">TMT Kenaikan Pangkat</td>
+                <td class="py-3 px-4 text-slate-900">: 1 Juni 2027</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">Tanggal SK Terakhir</td>
+                <td class="py-3 px-4 text-slate-900">: 5 Juni 2026</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50">No. SK</td>
+                <td class="py-3 px-4 text-slate-900 break-all">: 800.1.11.13/1123/BRIDA/2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+    <!-- === AKHIR KONTEN HALAMAN === -->
+
+  </div>
+
+  <!-- =========================================================
+       BOTTOM NAVIGATION BAR (Khusus Mobile)
+       ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-3 py-2 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <div class="flex items-center justify-between max-w-md mx-auto">
+      <!-- Tombol Logout Mobile -->
+      <button type="button" id="btnLogoutMobile" title="Keluar" class="p-1.5 text-sky-500 hover:bg-slate-100 rounded-lg transition cursor-pointer shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+          <path d="M5 3h9v18H5V3z" fill="#38BDF8"/>
+          <path d="M12 12h8m0 0l-3.5-3.5M20 12l-3.5 3.5" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <!-- 4 Menu Utama User -->
+      <div class="grid grid-cols-4 flex-1 items-center text-center">
+        <a href="dashboard-user.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="text-[10px]">Beranda</span>
+        </a>
+        <a href="informasi-kgb.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/></svg>
+          <span class="text-[10px]">KGB</span>
+        </a>
+        <a href="pensiun-user.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+          <span class="text-[10px]">Pensiun</span>
+        </a>
+        <a href="pangkat-user.html" class="flex flex-col items-center gap-1 text-[#1D4ED8] font-bold">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/></svg>
+          <span class="text-[10px]">Pangkat</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI LOGOUT
+       ========================================================= -->
+  <div id="logoutModal" class="hidden fixed inset-0 z-[999] flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-5">
+    <div class="w-full max-w-[330px] md:max-w-[380px] bg-[#CBE7EC] border-2 border-slate-900 rounded-2xl shadow-2xl px-6 py-7 text-center">
+      <div class="flex justify-center mb-4">
+        <svg class="w-12 h-12" viewBox="0 0 32 32" fill="none">
+          <path d="M7 4h11v24H7V4z" fill="#38BDF8"/>
+          <path d="M7 4l7 2.5v19L7 28V4z" fill="#0284C7"/>
+          <path d="M16 16h10m0 0l-4-4m4 4l-4 4" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4 class="text-sm md:text-base font-bold text-slate-900 mb-5">Yakin Ingin Keluar/Logout ?</h4>
+      <div class="flex items-center justify-center gap-4">
+        <button type="button" id="btnBatalLogout" class="min-w-[95px] py-1.5 px-5 rounded-full bg-[#C4C4C4] hover:bg-slate-400 text-slate-900 font-semibold text-xs md:text-sm transition cursor-pointer">Tidak</button>
+        <a href="../index.html" class="min-w-[95px] py-1.5 px-5 rounded-full bg-[#74C0FC] hover:bg-sky-400 text-slate-900 font-semibold text-xs md:text-sm transition inline-block">Ya</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. Logika Modal Logout
+      const logoutModal = document.getElementById('logoutModal');
+      const btnLogoutDesktop = document.getElementById('btnLogoutDesktop');
+      const btnLogoutMobile = document.getElementById('btnLogoutMobile');
+      const btnBatalLogout = document.getElementById('btnBatalLogout');
+
+      function bukaModalLogout() {
+        logoutModal.classList.remove('hidden');
+      }
+
+      function tutupModalLogout() {
+        logoutModal.classList.add('hidden');
+      }
+
+      if (btnLogoutDesktop) btnLogoutDesktop.addEventListener('click', bukaModalLogout);
+      if (btnLogoutMobile) btnLogoutMobile.addEventListener('click', bukaModalLogout);
+      if (btnBatalLogout) btnBatalLogout.addEventListener('click', tutupModalLogout);
+
+      if (logoutModal) {
+        logoutModal.addEventListener('click', function (e) {
+          if (e.target === logoutModal) tutupModalLogout();
+        });
+      }
+
+      // 2. Hitung mundur detail otomatis (Tahun, Bulan, Hari)
+      function hitungSisaWaktu(targetDateStr) {
+        const sekarang = new Date();
+        sekarang.setHours(0, 0, 0, 0);
+
+        const target = new Date(targetDateStr + 'T00:00:00');
+        if (target <= sekarang) return 'Jatuh Tempo';
+
+        let tahun = target.getFullYear() - sekarang.getFullYear();
+        let bulan = target.getMonth() - sekarang.getMonth();
+        let hari = target.getDate() - sekarang.getDate();
+
+        if (hari < 0) {
+          bulan--;
+          const hariBulanLalu = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+          hari += hariBulanLalu;
+        }
+        if (bulan < 0) {
+          tahun--;
+          bulan += 12;
+        }
+
+        const bagian = [];
+        if (tahun > 0) bagian.push(`${tahun} thn`);
+        if (bulan > 0) bagian.push(`${bulan} bln`);
+        if (tahun === 0 && hari > 0) bagian.push(`${hari} hr`);
+
+        return bagian.join(' ') + ' lagi';
+      }
+
+      document.querySelectorAll('[data-countdown]').forEach(el => {
+        const teks = hitungSisaWaktu(el.getAttribute('data-countdown'));
+        el.innerHTML = `
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>${teks}</span>
+        `;
+      });
+    });
+  </script>
+
+</body>
+</html>

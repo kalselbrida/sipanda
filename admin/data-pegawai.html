@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pegawai - SIPANDA BRIDA KALSEL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#B2CBFA] min-h-screen flex flex-col md:flex-row text-slate-900 pb-24 md:pb-0">
+
+  <!-- =========================================================
+       === AWAL SIDEBAR & HEADER (Nanti jadi layouts/admin.blade.php) ===
+       ========================================================= -->
+
+  <!-- SIDEBAR DESKTOP -->
+  <aside class="hidden md:flex md:w-64 lg:w-72 bg-[#2F4D7E] text-white flex-col justify-between shrink-0 shadow-xl z-30 sticky top-0 h-screen">
+    <div>
+      <!-- Logo & Brand -->
+      <div class="p-6 flex items-center gap-3.5 border-b border-white/15">
+        <div class="w-12 h-12 rounded-full bg-white/95 text-[#2F4D7E] font-bold flex items-center justify-center shadow-sm shrink-0 overflow-hidden p-1.5">
+          <img src="../assets/img/logo-brida.png" alt="Logo BRIDA" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerText='LOGO';">
+        </div>
+        <div>
+          <h1 class="font-bold text-xl leading-tight tracking-wide">SIPANDA</h1>
+          <p class="text-xs text-blue-200 font-medium">BRIDA KALSEL</p>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="p-4 space-y-2 mt-2">
+        <a href="dashboard-admin.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>Beranda</span>
+        </a>
+
+        <a href="data-pegawai.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-white text-[#2F4D7E] font-semibold text-sm shadow-sm transition">
+          <svg class="w-5 h-5 text-[#2F4D7E]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+          <span>Data Pegawai</span>
+        </a>
+
+        <a href="informasi-kgb.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/>
+          </svg>
+          <span>Informasi KGB</span>
+        </a>
+
+        <a href="informasi-pensiun.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+          </svg>
+          <span>Informasi Pensiun</span>
+        </a>
+
+        <a href="informasi-jabatan.html" class="flex items-center gap-3.5 px-4 py-3 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white font-medium text-sm transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/>
+          </svg>
+          <span>Kenaikan Pangkat</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Tombol Keluar & Footer Sidebar Desktop -->
+    <div class="p-4 border-t border-white/15 space-y-3">
+      <button type="button" onclick="bukaModalLogout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-100 font-semibold text-sm transition cursor-pointer">
+        <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4h9v16H4V4z" fill="#38BDF8"/>
+          <path d="M13 12h7m0 0l-3-3m3 3l-3 3" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Keluar / Logout</span>
+      </button>
+      <p class="px-2 text-[11px] text-blue-200/80">&copy; 2026 BRIDA Prov. Kalsel</p>
+    </div>
+  </aside>
+
+  <!-- AREA UTAMA KANAN -->
+  <div class="flex-1 flex flex-col min-w-0 relative">
+
+    <!-- DEKORASI HEADER ATAS MOBILE -->
+    <div class="md:hidden absolute top-0 left-0 right-0 h-44 bg-[#58749E] rounded-b-[38%] pointer-events-none z-0"></div>
+
+    <!-- TOP HEADER BAR -->
+    <header class="relative z-20 flex items-center justify-between px-5 pt-5 pb-3 md:px-8 md:py-5 md:bg-white/60 md:backdrop-blur-md md:border-b md:border-white/50">
+      <div class="flex items-center gap-3 md:hidden">
+        <div class="w-10 h-10 rounded-full bg-white text-[#2F4D7E] font-bold flex items-center justify-center shadow-sm text-xs shrink-0 overflow-hidden p-1">
+          <img src="../assets/img/logo-brida.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerText='LOGO';">
+        </div>
+        <div class="text-white">
+          <h1 class="font-bold text-base leading-tight tracking-wide">SIPANDA</h1>
+          <p class="text-[11px] text-blue-100">BRIDA KALSEL</p>
+        </div>
+      </div>
+
+      <div class="hidden md:block">
+        <h2 class="text-lg font-bold text-slate-800">Manajemen Data Pegawai</h2>
+        <p class="text-xs text-slate-600">Kelola data master ASN &amp; pegawai BRIDA Provinsi Kalimantan Selatan</p>
+      </div>
+
+      <!-- Badge Admin -->
+      <div class="flex items-center gap-2 bg-white/20 md:bg-white text-white md:text-slate-800 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold shadow-sm">
+        <span class="w-5 h-5 md:w-6 md:h-6 rounded-full bg-[#3B9EFF] flex items-center justify-center text-white">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </span>
+        <span>Admin</span>
+      </div>
+    </header>
+    <!-- === AKHIR SIDEBAR & HEADER === -->
+
+
+    <!-- =========================================================
+         === AWAL KONTEN HALAMAN DATA PEGAWAI ===
+         ========================================================= -->
+    <main class="relative z-10 flex-1 px-5 pt-2 pb-6 md:p-8 max-w-6xl w-full mx-auto">
+
+      <!-- Header Judul & Tombol Tambah Pegawai -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-white md:text-slate-900">Data Pegawai BRIDA</h2>
+          <p class="text-xs text-blue-100 md:text-slate-700 mt-0.5">Total terdaftar: <span class="font-bold">120 Pegawai</span></p>
+        </div>
+
+        <button type="button" onclick="bukaModalFormPegawai('tambah')" class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-xs md:text-sm px-4 py-2.5 rounded-full shadow-md transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Tambah Pegawai</span>
+        </button>
+      </div>
+
+      <!-- Bar Pencarian & Filter -->
+      <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 md:p-4 shadow-sm mb-5 flex flex-col sm:flex-row gap-3">
+        <!-- Input Cari -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input type="text" id="inputCari" onkeyup="filterTabelPegawai()" placeholder="Cari nama pegawai atau NIP..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs md:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E] transition">
+        </div>
+
+        <!-- Filter Golongan / Status -->
+        <select id="filterStatus" onchange="filterTabelPegawai()" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs md:text-sm text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+          <option value="">Semua Status</option>
+          <option value="PNS">PNS</option>
+          <option value="PPPK">PPPK</option>
+        </select>
+      </div>
+
+      <!-- =========================================================
+           TAMPILAN TABEL DESKTOP (Muncul di layar >= 768px)
+           ========================================================= -->
+      <div class="hidden md:block bg-white/95 backdrop-blur-sm rounded-2xl shadow-md overflow-hidden border border-white/60">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse" id="tabelPegawaiDesktop">
+            <thead>
+              <tr class="bg-[#2F4D7E] text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-semibold">No</th>
+                <th class="py-3.5 px-4 font-semibold">Nama &amp; NIP</th>
+                <th class="py-3.5 px-4 font-semibold">Pangkat / Gol.</th>
+                <th class="py-3.5 px-4 font-semibold">Jabatan</th>
+                <th class="py-3.5 px-4 font-semibold">Status</th>
+                <th class="py-3.5 px-4 font-semibold text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-xs md:text-sm">
+              
+              <!-- Baris 1 -->
+              <tr class="hover:bg-blue-50/60 transition pegawai-item" data-status="PNS">
+                <td class="py-3.5 px-4 font-medium text-slate-600">1</td>
+                <td class="py-3.5 px-4">
+                  <p class="font-bold text-slate-900 nama-pegawai">Dr. Ahmad Fauzi, M.Si</p>
+                  <p class="text-xs text-slate-500 nip-pegawai">19850412 201001 1 008</p>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block bg-blue-100 text-[#2F4D7E] font-semibold text-xs px-2.5 py-0.5 rounded-full">Pembina (IV/a)</span>
+                </td>
+                <td class="py-3.5 px-4 text-slate-700">Peneliti Ahli Madya</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block bg-emerald-100 text-emerald-700 font-semibold text-xs px-2.5 py-0.5 rounded-full">PNS</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-center gap-2">
+                    <button onclick="bukaDetailPegawai('Dr. Ahmad Fauzi, M.Si', '19850412 201001 1 008', 'Pembina (IV/a)', 'Peneliti Ahli Madya', '12 April 1985', '01 Oktober 2024', '01 Mei 2045')" class="p-1.5 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition cursor-pointer" title="Lihat Detail">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                    <button onclick="bukaModalFormPegawai('edit', 'Dr. Ahmad Fauzi, M.Si', '198504122010011008', 'IV/a', 'Peneliti Ahli Madya')" class="p-1.5 rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200 transition cursor-pointer" title="Edit Data">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+                    </button>
+                    <button onclick="hapusPegawaiDemo(this, 'Dr. Ahmad Fauzi, M.Si')" class="p-1.5 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition cursor-pointer" title="Hapus Data">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Baris 2 -->
+              <tr class="hover:bg-blue-50/60 transition pegawai-item" data-status="PNS">
+                <td class="py-3.5 px-4 font-medium text-slate-600">2</td>
+                <td class="py-3.5 px-4">
+                  <p class="font-bold text-slate-900 nama-pegawai">Siti Nurhaliza, S.E., M.M</p>
+                  <p class="text-xs text-slate-500 nip-pegawai">19690215 199503 2 004</p>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block bg-blue-100 text-[#2F4D7E] font-semibold text-xs px-2.5 py-0.5 rounded-full">Pembina Tk. I (IV/b)</span>
+                </td>
+                <td class="py-3.5 px-4 text-slate-700">Kasubbag Umum &amp; Kepegawaian</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block bg-emerald-100 text-emerald-700 font-semibold text-xs px-2.5 py-0.5 rounded-full">PNS</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-center gap-2">
+                    <button onclick="bukaDetailPegawai('Siti Nurhaliza, S.E., M.M', '19690215 199503 2 004', 'Pembina Tk. I (IV/b)', 'Kasubbag Umum & Kepegawaian', '15 Februari 1969', '01 Maret 2025', '01 Maret 2027')" class="p-1.5 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition cursor-pointer" title="Lihat Detail">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                    <button onclick="bukaModalFormPegawai('edit', 'Siti Nurhaliza, S.E., M.M', '196902151995032004', 'IV/b', 'Kasubbag Umum & Kepegawaian')" class="p-1.5 rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200 transition cursor-pointer" title="Edit Data">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+                    </button>
+                    <button onclick="hapusPegawaiDemo(this, 'Siti Nurhaliza, S.E., M.M')" class="p-1.5 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition cursor-pointer" title="Hapus Data">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Baris 3 -->
+              <tr class="hover:bg-blue-50/60 transition pegawai-item" data-status="PPPK">
+                <td class="py-3.5 px-4 font-medium text-slate-600">3</td>
+                <td class="py-3.5 px-4">
+                  <p class="font-bold text-slate-900 nama-pegawai">Rizky Pratama, S.Kom</p>
+                  <p class="text-xs text-slate-500 nip-pegawai">19940821 202321 1 012</p>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block bg-indigo-100 text-indigo-700 font-semibold text-xs px-2.5 py-0.5 rounded-full">Golongan IX</span>
+                </td>
+                <td class="py-3.5 px-4 text-slate-700">Pranata Komputer Ahli Pertama</td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-block bg-purple-100 text-purple-700 font-semibold text-xs px-2.5 py-0.5 rounded-full">PPPK</span>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center justify-center gap-2">
+                    <button onclick="bukaDetailPegawai('Rizky Pratama, S.Kom', '19940821 202321 1 012', 'Golongan IX', 'Pranata Komputer Ahli Pertama', '21 Agustus 1994', '01 Maret 2025', '01 September 2052')" class="p-1.5 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition cursor-pointer" title="Lihat Detail">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                    <button onclick="bukaModalFormPegawai('edit', 'Rizky Pratama, S.Kom', '199408212023211012', 'IX', 'Pranata Komputer Ahli Pertama')" class="p-1.5 rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200 transition cursor-pointer" title="Edit Data">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+                    </button>
+                    <button onclick="hapusPegawaiDemo(this, 'Rizky Pratama, S.Kom')" class="p-1.5 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition cursor-pointer" title="Hapus Data">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           TAMPILAN KARTU MOBILE (Muncul di layar HP < 768px)
+           ========================================================= -->
+      <div class="md:hidden space-y-3" id="listPegawaiMobile">
+
+        <!-- Kartu Mobile 1 -->
+        <div class="bg-white/95 rounded-2xl p-4 shadow-sm border border-white/60 pegawai-item" data-status="PNS">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block bg-emerald-100 text-emerald-700 font-bold text-[10px] px-2 py-0.5 rounded-full mb-1">PNS &bull; IV/a</span>
+              <h4 class="text-sm font-bold text-slate-900 nama-pegawai">Dr. Ahmad Fauzi, M.Si</h4>
+              <p class="text-[11px] text-slate-500 nip-pegawai">NIP. 19850412 201001 1 008</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="bukaDetailPegawai('Dr. Ahmad Fauzi, M.Si', '19850412 201001 1 008', 'Pembina (IV/a)', 'Peneliti Ahli Madya', '12 April 1985', '01 Oktober 2024', '01 Mei 2045')" class="p-1.5 rounded-lg bg-sky-100 text-sky-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+              <button onclick="bukaModalFormPegawai('edit', 'Dr. Ahmad Fauzi, M.Si', '198504122010011008', 'IV/a', 'Peneliti Ahli Madya')" class="p-1.5 rounded-lg bg-amber-100 text-amber-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700 mt-2 pt-2 border-t border-slate-100 font-medium">Peneliti Ahli Madya</p>
+        </div>
+
+        <!-- Kartu Mobile 2 -->
+        <div class="bg-white/95 rounded-2xl p-4 shadow-sm border border-white/60 pegawai-item" data-status="PNS">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block bg-emerald-100 text-emerald-700 font-bold text-[10px] px-2 py-0.5 rounded-full mb-1">PNS &bull; IV/b</span>
+              <h4 class="text-sm font-bold text-slate-900 nama-pegawai">Siti Nurhaliza, S.E., M.M</h4>
+              <p class="text-[11px] text-slate-500 nip-pegawai">NIP. 19690215 199503 2 004</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="bukaDetailPegawai('Siti Nurhaliza, S.E., M.M', '19690215 199503 2 004', 'Pembina Tk. I (IV/b)', 'Kasubbag Umum & Kepegawaian', '15 Februari 1969', '01 Maret 2025', '01 Maret 2027')" class="p-1.5 rounded-lg bg-sky-100 text-sky-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+              <button onclick="bukaModalFormPegawai('edit', 'Siti Nurhaliza, S.E., M.M', '196902151995032004', 'IV/b', 'Kasubbag Umum & Kepegawaian')" class="p-1.5 rounded-lg bg-amber-100 text-amber-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700 mt-2 pt-2 border-t border-slate-100 font-medium">Kasubbag Umum &amp; Kepegawaian</p>
+        </div>
+
+        <!-- Kartu Mobile 3 -->
+        <div class="bg-white/95 rounded-2xl p-4 shadow-sm border border-white/60 pegawai-item" data-status="PPPK">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block bg-purple-100 text-purple-700 font-bold text-[10px] px-2 py-0.5 rounded-full mb-1">PPPK &bull; Gol. IX</span>
+              <h4 class="text-sm font-bold text-slate-900 nama-pegawai">Rizky Pratama, S.Kom</h4>
+              <p class="text-[11px] text-slate-500 nip-pegawai">NIP. 19940821 202321 1 012</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="bukaDetailPegawai('Rizky Pratama, S.Kom', '19940821 202321 1 012', 'Golongan IX', 'Pranata Komputer Ahli Pertama', '21 Agustus 1994', '01 Maret 2025', '01 September 2052')" class="p-1.5 rounded-lg bg-sky-100 text-sky-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+              <button onclick="bukaModalFormPegawai('edit', 'Rizky Pratama, S.Kom', '199408212023211012', 'IX', 'Pranata Komputer Ahli Pertama')" class="p-1.5 rounded-lg bg-amber-100 text-amber-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700 mt-2 pt-2 border-t border-slate-100 font-medium">Pranata Komputer Ahli Pertama</p>
+        </div>
+
+      </div>
+
+    </main>
+    <!-- === AKHIR KONTEN HALAMAN === -->
+
+  </div>
+
+  <!-- =========================================================
+       BOTTOM NAVIGATION BAR (Khusus Mobile)
+       ========================================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-2 py-2 z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <div class="flex items-center justify-between max-w-md mx-auto">
+      <button type="button" onclick="bukaModalLogout()" title="Keluar" class="p-1.5 text-sky-500 hover:bg-slate-100 rounded-lg transition cursor-pointer shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+          <path d="M5 3h9v18H5V3z" fill="#38BDF8"/>
+          <path d="M12 12h8m0 0l-3.5-3.5M20 12l-3.5 3.5" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-5 flex-1 items-center text-center">
+        <a href="dashboard-admin.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="text-[10px]">Beranda</span>
+        </a>
+        <a href="data-pegawai.html" class="flex flex-col items-center gap-1 text-[#1D4ED8] font-bold">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <span class="text-[10px]">Data Pegawai</span>
+        </a>
+        <a href="informasi-kgb.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6"/></svg>
+          <span class="text-[10px]">KGB</span>
+        </a>
+        <a href="informasi-pensiun.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+          <span class="text-[10px]">Pensiun</span>
+        </a>
+        <a href="informasi-jabatan.html" class="flex flex-col items-center gap-1 text-slate-600 hover:text-[#1D4ED8] font-medium">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 18h3v-6H4v6zm5 0h3V9H9v9zm5 0h3V6h-3v12zm5 0h3V3h-3v15z"/></svg>
+          <span class="text-[10px]">Pangkat</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MODAL 1: FORM TAMBAH / EDIT PEGAWAI
+       ========================================================= -->
+  <div id="modalFormPegawai" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4 overflow-y-auto">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      
+      <!-- Header Modal -->
+      <div class="bg-[#2F4D7E] text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="judulModalForm" class="font-bold text-base md:text-lg">Tambah Data Pegawai</h3>
+        <button type="button" onclick="tutupModalFormPegawai()" class="text-white/80 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Isi Form -->
+      <form onsubmit="simpanPegawaiDemo(event)" class="p-6 space-y-4 text-xs md:text-sm max-h-[80vh] overflow-y-auto">
+        
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-[11px] md:text-xs text-slate-700">
+          <strong>Info Sistem:</strong> Pegawai yang ditambahkan di sini otomatis dibuatkan akun login menggunakan <strong>NIP</strong> dan <strong>Nama Lengkap</strong>.
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">NIP (18 Digit)</label>
+          <input type="text" id="formNip" name="nip" required placeholder="Contoh: 198504122010011008" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap &amp; Gelar</label>
+          <input type="text" id="formNama" name="nama_lengkap" required placeholder="Contoh: Dr. Ahmad Fauzi, M.Si" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Status Kepegawaian</label>
+            <select id="formStatus" name="status_kepegawaian" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+              <option value="PNS">PNS</option>
+              <option value="PPPK">PPPK</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Pangkat / Golongan</label>
+            <select id="formGolongan" name="golongan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+              <option value="III/a">III/a - Penata Muda</option>
+              <option value="III/b">III/b - Penata Muda Tk. I</option>
+              <option value="III/c">III/c - Penata</option>
+              <option value="III/d">III/d - Penata Tk. I</option>
+              <option value="IV/a">IV/a - Pembina</option>
+              <option value="IV/b">IV/b - Pembina Tk. I</option>
+              <option value="IX">Golongan IX (PPPK)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Jabatan Saat Ini</label>
+          <input type="text" id="formJabatan" name="jabatan" required placeholder="Contoh: Peneliti Ahli Madya" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tanggal Lahir</label>
+            <input type="date" id="formTglLahir" name="tanggal_lahir" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Batas Usia Pensiun (BUP)</label>
+            <select id="formBup" name="bup_usia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+              <option value="58">58 Tahun (Pelaksana / Eselon III-IV)</option>
+              <option value="60">60 Tahun (Eselon II / Ahli Madya)</option>
+              <option value="65">65 Tahun (Peneliti Ahli Utama)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">TMT KGB Terakhir</label>
+          <input type="date" id="formTmtKgb" name="tmt_kgb_terakhir" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2F4D7E]">
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
+          <button type="button" onclick="tutupModalFormPegawai()" class="px-5 py-2 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition cursor-pointer">Batal</button>
+          <button type="submit" class="px-6 py-2 rounded-full bg-[#2F4D7E] hover:bg-[#233b63] text-white font-semibold shadow-sm transition cursor-pointer">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: DETAIL PROFIL PEGAWAI
+       ========================================================= -->
+  <div id="modalDetailPegawai" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#2F4D7E] text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base">Detail Informasi Pegawai</h3>
+        <button type="button" onclick="tutupDetailPegawai()" class="text-white/80 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="p-6 space-y-3 text-xs md:text-sm">
+        <div class="pb-3 border-b border-slate-100">
+          <p class="text-[11px] text-slate-400">Nama Lengkap</p>
+          <p id="detNama" class="font-bold text-slate-900 text-base">-</p>
+          <p id="detNip" class="text-xs text-slate-500 mt-0.5">-</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <p class="text-[11px] text-slate-400">Pangkat / Golongan</p>
+            <p id="detGol" class="font-semibold text-slate-800">-</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-400">Tanggal Lahir</p>
+            <p id="detLahir" class="font-semibold text-slate-800">-</p>
+          </div>
+        </div>
+        <div>
+          <p class="text-[11px] text-slate-400">Jabatan</p>
+          <p id="detJabatan" class="font-semibold text-slate-800">-</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div class="bg-purple-50 p-2.5 rounded-xl">
+            <p class="text-[10px] text-purple-600 font-semibold">TMT KGB Terakhir</p>
+            <p id="detKgb" class="font-bold text-slate-800 text-xs mt-0.5">-</p>
+          </div>
+          <div class="bg-amber-50 p-2.5 rounded-xl">
+            <p class="text-[10px] text-amber-600 font-semibold">Estimasi Pensiun</p>
+            <p id="detPensiun" class="font-bold text-slate-800 text-xs mt-0.5">-</p>
+          </div>
+        </div>
+        <div class="pt-3 text-right">
+          <button type="button" onclick="tutupDetailPegawai()" class="px-5 py-2 rounded-full bg-[#111111] text-white text-xs font-semibold cursor-pointer">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: KONFIRMASI LOGOUT
+       ========================================================= -->
+  <div id="logoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-5">
+    <div class="w-full max-w-[330px] md:max-w-[380px] bg-[#CBE7EC] border-2 border-slate-900 rounded-2xl shadow-2xl px-6 py-7 text-center">
+      <div class="flex justify-center mb-4">
+        <svg class="w-12 h-12" viewBox="0 0 32 32" fill="none">
+          <path d="M7 4h11v24H7V4z" fill="#38BDF8"/>
+          <path d="M7 4l7 2.5v19L7 28V4z" fill="#0284C7"/>
+          <path d="M16 16h10m0 0l-4-4m4 4l-4 4" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4 class="text-sm md:text-base font-bold text-slate-900 mb-5">Yakin Ingin Keluar/Logout ?</h4>
+      <div class="flex items-center justify-center gap-4">
+        <button type="button" onclick="tutupModalLogout()" class="min-w-[95px] py-1.5 px-5 rounded-full bg-[#C4C4C4] hover:bg-slate-400 text-slate-900 font-semibold text-xs md:text-sm transition cursor-pointer">Tidak</button>
+        <a href="../index.html" class="min-w-[95px] py-1.5 px-5 rounded-full bg-[#74C0FC] hover:bg-sky-400 text-slate-900 font-semibold text-xs md:text-sm transition inline-block">Ya</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Pencarian & Filter Data Pegawai
+    function filterTabelPegawai() {
+      const keyword = document.getElementById('inputCari').value.toLowerCase();
+      const status = document.getElementById('filterStatus').value;
+      const items = document.querySelectorAll('.pegawai-item');
+
+      items.forEach(item => {
+        const nama = item.querySelector('.nama-pegawai').innerText.toLowerCase();
+        const nip = item.querySelector('.nip-pegawai').innerText.toLowerCase();
+        const itemStatus = item.getAttribute('data-status');
+
+        const cocokTeks = nama.includes(keyword) || nip.includes(keyword);
+        const cocokStatus = status === '' || itemStatus === status;
+
+        item.style.display = (cocokTeks && cocokStatus) ? '' : 'none';
+      });
+    }
+
+    // 2. Kontrol Modal Tambah / Edit Pegawai
+    const modalForm = document.getElementById('modalFormPegawai');
+    function bukaModalFormPegawai(mode, nama = '', nip = '', gol = 'III/a', jabatan = '') {
+      document.getElementById('judulModalForm').innerText = mode === 'edit' ? 'Edit Data Pegawai' : 'Tambah Data Pegawai';
+      document.getElementById('formNama').value = nama;
+      document.getElementById('formNip').value = nip;
+      document.getElementById('formGolongan').value = gol;
+      document.getElementById('formJabatan').value = jabatan;
+      modalForm.classList.remove('hidden');
+    }
+    function tutupModalFormPegawai() {
+      modalForm.classList.add('hidden');
+    }
+    function simpanPegawaiDemo(e) {
+      e.preventDefault();
+      alert('Data pegawai berhasil disimpan! (Simulasi tampilan HTML — nanti di Laravel otomatis tersimpan ke MySQL).');
+      tutupModalFormPegawai();
+    }
+
+    // 3. Kontrol Modal Detail Pegawai
+    const modalDetail = document.getElementById('modalDetailPegawai');
+    function bukaDetailPegawai(nama, nip, gol, jabatan, lahir, kgb, pensiun) {
+      document.getElementById('detNama').innerText = nama;
+      document.getElementById('detNip').innerText = 'NIP. ' + nip;
+      document.getElementById('detGol').innerText = gol;
+      document.getElementById('detJabatan').innerText = jabatan;
+      document.getElementById('detLahir').innerText = lahir;
+      document.getElementById('detKgb').innerText = kgb;
+      document.getElementById('detPensiun').innerText = pensiun;
+      modalDetail.classList.remove('hidden');
+    }
+    function tutupDetailPegawai() {
+      modalDetail.classList.add('hidden');
+    }
+
+    // 4. Simulasi Hapus Pegawai
+    function hapusPegawaiDemo(btn, nama) {
+      if (confirm('Apakah Anda yakin ingin menghapus data pegawai a.n ' + nama + '?')) {
+        btn.closest('tr').remove();
+      }
+    }
+
+    // 5. Kontrol Modal Logout
+    const logoutModal = document.getElementById('logoutModal');
+    function bukaModalLogout() { logoutModal.classList.remove('hidden'); }
+    function tutupModalLogout() { logoutModal.classList.add('hidden'); }
+  </script>
+
+</body>
+</html>
